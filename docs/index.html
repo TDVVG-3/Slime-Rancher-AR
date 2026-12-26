@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تعريب Slime Rancher | سلايم رانشر بالعربي</title>
+<meta name="description" content="تعريب غير رسمي من المعجبين للعبة Slime Rancher: القوائم، الشروحات، موسوعة السلايم، البريد، والشعار.">
+<meta name="theme-color" content="#1495cf">
+<meta property="og:title" content="تعريب Slime Rancher">
+<meta property="og:description" content="اللعبة بالعربي: القوائم، الشروحات، موسوعة السلايم، البريد، والشعار. تعريب غير رسمي، نسخة تجريبية.">
+<meta property="og:image" content="https://tdvvg-3.github.io/Slime-Rancher-AR/assets/menu.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 170'%3E%3Cpath fill='%23f5326f' d='M100 8c50 0 92 62 92 110 0 32-32 44-92 44S8 150 8 118C8 70 50 8 100 8z'/%3E%3Ccircle cx='58' cy='82' r='11'/%3E%3Ccircle cx='142' cy='82' r='11'/%3E%3Cpath d='M70 100h60q-4 38-30 38t-30-38z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/Marhey-var.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+document.documentElement.classList.add('js');
+document.documentElement.classList.toggle('still', matchMedia('(prefers-reduced-motion:reduce)').matches);
+</script>
+<style>
+@font-face{font-family:Marhey;src:url(assets/Marhey-var.ttf) format("truetype");font-weight:300 700;font-display:swap}
+:root{
+  --ink:#3b1233;--pink:#d8155f;--pink-deep:#94083f;--sky:#1495cf;--sky-pale:#c9f1f3;
+  --clay:#e0561f;--clay-deep:#b23a14;--dusk:#43143f;--paper:#fff7ea;
+  --panel:#1f87ab;--panel-in:#d8f0f3;--sun:#ffd34d;
+  --jelly:cubic-bezier(.3,1.9,.5,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.85 Marhey,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--dusk);overflow-x:hidden}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+h2{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.35;font-weight:700;text-wrap:balance}
+a{color:inherit;text-underline-offset:.25em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:4px;border-radius:14px;box-shadow:0 0 0 4px var(--ink)}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{position:relative;padding-block:clamp(4rem,10vw,7.5rem)}
+
+/* slimes */
+.slime{--ex:0px;--ey:0px;background:none;border:0;padding:0;cursor:pointer;position:relative;display:block;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.slime span,.slime svg{display:block;width:100%;transform-origin:50% 100%}
+.slime svg{height:auto;overflow:visible;animation:bounce var(--t,2.4s) var(--d,0s) infinite}
+.eyes{transform:translate(var(--ex),var(--ey))}
+@keyframes bounce{
+  0%,100%{transform:scale(1.08,.9);animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  14%{transform:scale(.94,1.08)}
+  42%{transform:translateY(var(--h,-22%)) scale(1,1);animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+  66%{transform:scale(.95,1.07)}
+  74%{transform:scale(1.13,.84);animation-timing-function:ease-out}
+  86%{transform:scale(.97,1.03)}
+}
+.slime .gem{position:absolute;inset-block-start:10%;left:50%;width:34px;margin-left:-17px;pointer-events:none;z-index:5}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding:clamp(1rem,3vw,2rem) 0 0;display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(#0f86c4,#35b9dc 45%,#a5eee2 82%)}
+.cloud{position:absolute;fill:#fff;opacity:.75;width:var(--w);top:var(--y);left:var(--x);animation:drift var(--t) ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(12vw)}}
+.pitch{position:relative;z-index:2;text-align:center;margin-block:auto;padding-block:1.5rem .5rem}
+.logo{width:min(620px,94%,max(260px,62vh));margin:0 auto;animation:wobble 5s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg) scale(1.02)}}
+.pitch h1{font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.4;font-weight:700;margin-top:.3rem}
+.pitch p{font-size:clamp(1.05rem,2.3vw,1.3rem);max-width:34em;margin-inline:auto;text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-block:1.5rem .9rem}
+.jelly{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.7rem .8rem;border-radius:999px;font-weight:700;font-size:1.2rem;text-decoration:none;
+  color:#fff;background:var(--pink);box-shadow:inset 0 5px 0 #ff6d9d,inset 0 -5px 0 var(--pink-deep),0 0 0 5px #fff,0 12px 22px #3b123355;transition:transform .35s var(--jelly)}
+.jelly.plain{color:var(--ink);background:#fff;box-shadow:inset 0 -5px 0 #d5dde6,0 12px 22px #3b123333}
+.jelly svg{width:1.4em}
+.jelly:focus-visible{border-radius:999px;outline-offset:8px}
+.jelly:hover{animation:jelly .65s}
+.jelly:active{animation:none;transform:scale(1.08,.86)}
+@keyframes jelly{0%,100%{transform:none}25%{transform:scale(1.1,.88)}45%{transform:scale(.93,1.1)}65%{transform:scale(1.04,.96)}82%{transform:scale(.99,1.02)}}
+.pitch .facts{font-size:1rem;font-weight:500}
+.still-btn{position:absolute;z-index:4;inset-block-start:1rem;inset-inline-start:1rem;background:#fff;border:0;border-radius:999px;padding:.3rem 1rem;min-height:44px;font-size:.95rem;font-weight:500;cursor:pointer}
+.herd{position:relative;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:clamp(.2rem,2vw,1.8rem);padding:1.5rem .5rem 0}
+.herd .slime{width:calc(var(--s)*clamp(92px,min(17vw,21vh),215px));flex:0 1 auto}
+.ground{position:relative;z-index:2;margin-top:clamp(-5.5rem,-7vw,-2.5rem);color:#fff;text-align:center;font-weight:500}
+.ground svg{width:100%;height:clamp(70px,min(10vw,13vh),130px);margin-bottom:-1px}
+.ground p{background:var(--clay-deep);padding:.2rem 1rem 0;min-height:3.4em}
+
+/* steps */
+.steps{background:linear-gradient(var(--clay-deep),#8f2a1a);padding-top:2.5rem}
+.steps h2,.shots h2{color:#fff}
+.steps ol{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-block:4.2rem 2.2rem}
+.steps li{position:relative;background:var(--paper);border-radius:34px 34px 44px 44px;padding:4rem 1.6rem 1.8rem;box-shadow:inset 0 -9px 0 #efd9b8}
+.steps li:nth-child(2){margin-top:1.8rem}
+.steps li:nth-child(3){margin-top:3.6rem}
+.num{position:absolute;top:-2.6rem;inset-inline-start:1.4rem;width:104px;height:88px;display:grid;place-items:center;padding-top:.6rem;color:#fff;font-size:2.7rem;font-weight:700;line-height:1;
+  background:var(--c);border-radius:50% 50% 42% 42%/64% 64% 36% 36%;box-shadow:inset 0 7px 0 #ffffff59,inset 0 -9px 0 #0000002e}
+.steps li:hover .num{animation:jelly .65s}
+h3{font-size:1.55rem;line-height:1.5;font-weight:700}
+kbd{font:inherit;font-weight:700;display:inline-block;background:#fff;border:2px solid var(--ink);border-bottom-width:5px;border-radius:9px;padding:0 .55em;line-height:1.5}
+.asides{display:grid;grid-template-columns:1.6fr 1fr;gap:1.2rem;color:#fff}
+.asides p{border:3px dashed #ffffff73;border-radius:26px;padding:1rem 1.4rem}
+
+/* gallery */
+.shots{padding-top:1.5rem;background:linear-gradient(#8f2a1a,#6b1c45 30%,var(--dusk))}
+.shots ul{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem 1.4rem;margin-top:2rem}
+.shots li:first-child{grid-column:1/-1}
+.shots a{display:block;color:#fff;text-decoration:none;font-weight:500;text-align:center;border-radius:24px;transition:transform .45s var(--jelly)}
+.shots img{width:100%;border-radius:24px;border:6px solid #fff;box-shadow:0 14px 0 #00000038;margin-bottom:1.3rem}
+.shots a:hover{transform:rotate(-1.4deg) scale(1.03)}
+.shots li:first-child a:hover{transform:scale(1.012)}
+.shots a:active{transform:scale(1.03,.95)}
+dialog{border:0;padding:0;background:none;color:#fff;width:min(1280px,96vw);max-width:none;max-height:none;margin:auto;text-align:center;overflow:visible}
+dialog::backdrop{background:#250a23ee}
+dialog img{margin:0 auto;border-radius:20px;border:5px solid #fff;max-height:74vh;width:auto}
+dialog[open] img{animation:pop .5s var(--jelly)}
+@keyframes pop{from{transform:scale(.85)}}
+dialog p{font-weight:700;font-size:1.25rem;margin:.7rem}
+dialog div{display:flex;justify-content:center;gap:.7rem}
+dialog button{background:#fff;color:var(--ink);border:0;border-radius:999px;min-height:48px;padding:.3rem 1.4rem;font-weight:700;cursor:pointer;transition:transform .3s var(--jelly)}
+dialog button:active{transform:scale(1.1,.85)}
+
+/* contents and notes, framed like the game's own tutorial panels */
+.about{background:var(--sky-pale)}
+.about .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.what li{padding-block:1.1rem;border-bottom:3px dotted #1f87ab80}
+.what li:last-child{border:0}
+.what strong{display:block;font-size:1.7rem;line-height:1.5;color:var(--pink)}
+.what .slime{width:150px;margin:2.4rem auto 0}
+.panel{background:var(--panel);border-radius:26px;padding:.9rem;box-shadow:0 10px 0 #12627e}
+.panel>*{background:var(--panel-in);border-radius:18px;padding:1rem 1.5rem}
+.panel h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:.8rem}
+.panel li{padding:.55rem 2.1rem .55rem 0;position:relative}
+.panel li::before{content:"";position:absolute;right:0;top:1.15rem;width:20px;height:16px;background:var(--pink);border-radius:50% 50% 42% 42%/64% 64% 36% 36%}
+.bug{text-align:center;margin-top:2.2rem}
+.bug p{margin-bottom:1rem}
+
+footer{position:relative;background:var(--dusk);color:#fff;padding-bottom:3rem}
+.peek{display:flex;margin-top:-1px;justify-content:space-between;background:var(--sky-pale);padding:3rem 6vw 0;overflow:hidden}
+.peek .slime{width:clamp(84px,14vw,160px);margin-bottom:-1.6rem}
+footer .wrap{padding-top:2.6rem;max-width:760px}
+footer h2{font-size:1.7rem;margin-bottom:.5rem}
+footer p+p{margin-top:.8rem}
+
+.js .reveal{opacity:0;transform:translateY(50px) scale(.94,.9)}
+.js .reveal.in{opacity:1;transform:none;transition:opacity .3s,transform .75s var(--jelly);transition-delay:var(--rd,0s)}
+
+@media (max-width:820px){
+  .steps ol,.asides,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .steps ol{gap:3.6rem}
+  .steps li:nth-child(n){margin-top:0}
+  .shots ul{grid-template-columns:minmax(0,1fr)}
+  .herd .slime:nth-child(5){display:none}
+  .herd .slime{width:calc(var(--s)*24vw)}
+  .pitch{padding-top:3.4rem}
+}
+.still *,.still *::before{animation:none!important;transition:none!important}
+.still{scroll-behavior:auto}
+.still .reveal{opacity:1;transform:none}
+/* With JS, .still carries the same preference so the visitor can override it. */
+@media (prefers-reduced-motion:reduce){
+  html:not(.js){scroll-behavior:auto}
+  html:not(.js) *,html:not(.js) *::before{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="body" viewBox="0 0 200 170">
+    <path fill="var(--c)" d="M100 8c50 0 92 62 92 110 0 32-32 44-92 44S8 150 8 118C8 70 50 8 100 8z"/>
+    <path fill="#fff" opacity=".28" d="M100 8c50 0 92 62 92 110 0 6-1 11-4 16C184 88 146 24 100 24S16 88 12 134c-3-5-4-10-4-16C8 70 50 8 100 8z"/>
+    <path opacity=".16" d="M10 130c14 16 48 20 90 20s76-4 90-20c-7 24-40 32-90 32s-83-8-90-32z"/>
+    <ellipse cx="76" cy="36" rx="15" ry="9" fill="#fff" transform="rotate(-24 76 36)"/>
+  </symbol>
+  <symbol id="eyes" viewBox="0 0 200 170">
+    <g class="eyes"><ellipse cx="52" cy="84" rx="10" ry="14" fill="var(--k)"/><ellipse cx="148" cy="84" rx="10" ry="14" fill="var(--k)"/><circle cx="55" cy="78" r="4" fill="#fff"/><circle cx="151" cy="78" r="4" fill="#fff"/></g>
+  </symbol>
+  <symbol id="happy" viewBox="0 0 200 170" overflow="visible">
+    <use href="#body"/><use href="#eyes"/>
+    <path fill="var(--k)" d="M68 92q32 10 64 0-1 48-32 48T68 92z"/><path fill="#fff" opacity=".35" d="M82 129q18-16 36 0-7 11-18 11t-18-11z"/>
+  </symbol>
+  <symbol id="cat" viewBox="0 0 200 170" overflow="visible">
+    <path fill="var(--c)" stroke="var(--c)" stroke-width="8" stroke-linejoin="round" d="M28 74 24 4l58 26zM172 74l4-70-58 26z"/><path opacity=".2" d="M36 58 33 18l30 14zM164 58l3-40-30 14z"/>
+    <use href="#body"/>
+    <g fill="none" stroke="var(--k)" stroke-width="8" stroke-linecap="round"><path d="M38 86q14-14 28 0M134 86q14-14 28 0M80 102q0 14 11 14 9 0 9-12 0 12 9 12 11 0 11-14"/></g>
+  </symbol>
+  <symbol id="ooh" viewBox="0 0 200 170" overflow="visible">
+    <use href="#body"/><use href="#eyes"/><ellipse cx="100" cy="114" rx="13" ry="16" fill="var(--k)"/>
+  </symbol>
+  <symbol id="smile" viewBox="0 0 200 170" overflow="visible">
+    <use href="#body"/><use href="#eyes"/><path d="M76 104q24 24 48 0" fill="none" stroke="var(--k)" stroke-width="8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 300 100"><path d="M20 90q-24-28 14-40 6-34 50-26 30-40 78-8 46-20 62 20 60-6 58 34-2 20-30 20z"/></symbol>
+</svg>
+
+<header class="hero">
+  <svg class="cloud" style="--w:min(340px,48vw);--y:9%;--x:-4%;--t:17s" viewBox="0 0 300 100" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="cloud" style="--w:min(260px,36vw);--y:26%;--x:74%;--t:13s" viewBox="0 0 300 100" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="cloud" style="--w:min(200px,30vw);--y:56%;--x:10%;--t:21s" viewBox="0 0 300 100" aria-hidden="true"><use href="#cloud"/></svg>
+  <button class="still-btn" type="button" hidden>وقّف الحركة</button>
+
+  <div class="pitch wrap">
+    <img class="logo" src="assets/logo.png" width="900" height="302" alt="سلايم رانشر">
+    <h1>تعريب <bdi lang="en">Slime Rancher</bdi></h1>
+    <p>اللعبة بالعربي: القوائم، الشروحات، موسوعة السلايم، البريد، والشعار.</p>
+    <div class="cta">
+      <a class="jelly" href="https://github.com/TDVVG-3/Slime-Rancher-AR/raw/main/SlimeRancherAR.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-6-5 6 6 6-6M4 21h16"/></svg>حمّل التعريب</a>
+      <a class="jelly plain" href="#install">طريقة التركيب</a>
+    </div>
+    <p class="facts">الإصدار 0.9.0 تجريبي، لنسخة <bdi dir="ltr">Steam v1.4.4</bdi> على <bdi dir="ltr">Windows 10 / 11</bdi></p>
+  </div>
+
+  <div class="herd">
+    <button class="slime" type="button" aria-label="السلايم الأخضر، اضغطه" style="--c:#35b94c;--k:#0c3d1c;--s:.62;--t:1.9s;--d:-.6s;--h:-34%"><span><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#ooh"/></svg></span></button>
+    <button class="slime" type="button" aria-label="السلايم القط، اضغطه" style="--c:#8b94a0;--k:#2b2f3a;--s:.95;--t:2.9s;--d:-1.3s;--h:-14%"><span><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#cat"/></svg></span></button>
+    <button class="slime" type="button" aria-label="السلايم الوردي، اضغطه" style="--c:#f5326f;--k:#560724;--s:1.4;--t:2.5s;--h:-13%"><span><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#happy"/></svg></span></button>
+    <button class="slime" type="button" aria-label="السلايم الأزرق، اضغطه" style="--c:#2585cf;--k:#08274a;--s:.84;--t:2.2s;--d:-.9s;--h:-24%"><span><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#smile"/></svg></span></button>
+    <button class="slime" type="button" aria-label="السلايم الأصفر، اضغطه" style="--c:#f7b52c;--k:#5a2c05;--s:.55;--t:1.7s;--d:-.3s;--h:-42%"><span><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#happy"/></svg></span></button>
+  </div>
+  <div class="ground">
+    <svg viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#e0561f" d="M0 62Q180 6 420 34t420-8 360 30v74H0z"/><path fill="#b23a14" d="M0 100q240-34 560-12t640-14v56H0z"/></svg>
+    <p id="score" role="status">اضغط أي سلايم وشف وش يصير!</p>
+  </div>
+</header>
+
+<main>
+<section class="steps" id="install">
+  <div class="wrap">
+    <h2 class="reveal">التركيب في ثلاث خطوات</h2>
+    <ol role="list">
+      <li class="reveal" style="--c:#d8155f"><span class="num" aria-hidden="true">1</span><h3>حمّل</h3><p>حمّل الملف <a href="https://github.com/TDVVG-3/Slime-Rancher-AR/raw/main/SlimeRancherAR.exe"><bdi lang="en">SlimeRancherAR.exe</bdi></a> وسكّر اللعبة.</p></li>
+      <li class="reveal" style="--c:#1873b8;--rd:.12s"><span class="num" aria-hidden="true">2</span><h3>شغّل</h3><p>شغّله واكتب <kbd>1</kbd> ثم <kbd>Enter</kbd>. يلقى اللعبة في <bdi lang="en">Steam</bdi> بنفسه.</p></li>
+      <li class="reveal" style="--c:#23803a;--rd:.24s"><span class="num" aria-hidden="true">3</span><h3>العب</h3><p>افتح اللعبة وخل اللغة <strong lang="en">English</strong>، لأن العربي مكان الإنجليزية.</p></li>
+    </ol>
+    <div class="asides reveal">
+      <p>لو ظهرت رسالة <strong><bdi lang="en">Windows protected your PC</bdi></strong>: الملف غير موقّع. اضغط <strong><bdi lang="en">More info</bdi></strong> ثم <strong><bdi lang="en">Run anyway</bdi></strong>.</p>
+      <p><strong>الإزالة:</strong> شغّل نفس الملف واكتب <strong>2</strong>، وترجع اللعبة لأصلها.</p>
+    </div>
+  </div>
+</section>
+
+<section class="shots" id="shots">
+  <div class="wrap">
+    <h2 class="reveal">صور من داخل اللعبة</h2>
+    <ul role="list">
+      <li class="reveal"><a href="assets/menu.jpg"><img src="assets/menu.jpg" width="1280" height="720" alt="القائمة الرئيسية بالعربي وفوقها الشعار العربي">القائمة الرئيسية</a></li>
+      <li class="reveal"><a href="assets/tutorial.jpg"><img src="assets/tutorial.jpg" width="1280" height="720" loading="lazy" alt="شرح داخل اللعبة بالعربي عن شفط السلايم">الشروحات</a></li>
+      <li class="reveal" style="--rd:.1s"><a href="assets/market.jpg"><img src="assets/market.jpg" width="1280" height="720" loading="lazy" alt="لوحة سوق البلورت مع شرحها بالعربي">سوق البلورت</a></li>
+      <li class="reveal" style="--rd:.2s"><a href="assets/loading.jpg"><img src="assets/loading.jpg" width="1280" height="720" loading="lazy" alt="شاشة التحميل بالعربي وفيها سلايمات ملونة">شاشة التحميل</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <div class="what reveal">
+      <h2>وش المعرّب</h2>
+      <ul role="list">
+        <li><strong>أكثر من 2700 سطر</strong>الواجهة، الشروحات، الإنجازات، موسوعة السلايم، رسائل المزارعين والبريد.</li>
+        <li><strong>شعار عربي</strong>مرسوم بأسلوب الأصلي.</li>
+        <li><strong>خط عربي مرح</strong>خط <a href="https://fonts.google.com/specimen/Marhey"><bdi lang="en">Marhey</bdi></a>، وهو نفس الخط اللي تقرأ فيه الحين.</li>
+      </ul>
+      <button class="slime" type="button" aria-label="سلايم أخضر، اضغطه" style="--c:#35b94c;--k:#0c3d1c;--t:2.1s;--h:-22%"><span><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#happy"/></svg></span></button>
+    </div>
+    <div class="reveal">
+      <div class="panel">
+        <h2>ملاحظات على النسخة التجريبية</h2>
+        <ul role="list">
+          <li>صفحات <strong>الموسوعة والبريد</strong> لسا ما تجرّبت كلها داخل اللعبة، وممكن تلقى سطراً منقلباً أو خارج مربعه.</li>
+          <li>النص <strong>محاذى لليسار</strong> حالياً.</li>
+          <li>بعض النصوص باقية بالإنجليزي، مثل أسماء أزرار التحكم.</li>
+          <li>اللغات الثانية في اللعبة (خصوصاً اليابانية) قد تتأثر والتعريب مركّب.</li>
+          <li>يشتغل على <strong>نسخة <bdi dir="ltr">Steam v1.4.4</bdi></strong>. لو اختلفت نسختك، المثبّت يرفض وما يغيّر شي.</li>
+          <li>تحديث اللعبة أو «التحقق من الملفات» في <bdi lang="en">Steam</bdi> يشيل التعريب. أعد تشغيل المثبّت.</li>
+        </ul>
+      </div>
+      <div class="bug">
+        <p><strong>لقيت خطأ؟</strong> افتح بلاغ في <bdi lang="en">GitHub</bdi> وأرفق صورة.</p>
+        <a class="jelly" href="https://github.com/TDVVG-3/Slime-Rancher-AR/issues">بلّغ عن خطأ</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="peek">
+    <button class="slime" type="button" aria-label="سلايم أصفر، اضغطه" style="--c:#f7b52c;--k:#5a2c05;--t:2.3s;--h:-16%"><span><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#ooh"/></svg></span></button>
+    <button class="slime" type="button" aria-label="سلايم وردي، اضغطه" style="--c:#f5326f;--k:#560724;--t:2.7s;--d:-1s;--h:-16%"><span><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#smile"/></svg></span></button>
+    <button class="slime" type="button" aria-label="سلايم قط، اضغطه" style="--c:#8b94a0;--k:#2b2f3a;--t:3.1s;--d:-.5s;--h:-12%"><span><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#cat"/></svg></span></button>
+  </div>
+  <div class="wrap">
+    <h2>الحقوق</h2>
+    <p>تعريب <strong>غير رسمي</strong> من المعجبين، ولا علاقة له بالمطوّر. <bdi lang="en">Slime Rancher</bdi> ملك <a href="https://monomipark.com"><bdi lang="en">Monomi Park</bdi></a>، ويلزمك تملك اللعبة.</p>
+    <p>المثبّت يحمل فروقات الترجمة فقط، لا ملفات اللعبة. خط <bdi lang="en">Marhey</bdi> برخصة <a href="assets/OFL.txt"><bdi lang="en">OFL</bdi></a>.</p>
+  </div>
+</footer>
+
+<dialog aria-label="عارض الصور">
+  <img alt="">
+  <p aria-live="polite"></p>
+  <div><button type="button" data-go="-1">السابقة</button><button type="button" data-go="0">إغلاق</button><button type="button" data-go="1">التالية</button></div>
+</dialog>
+
+<script>
+const root = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const isStill = () => root.classList.contains('still');
+
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+}), {threshold: .12});
+$$('.reveal').forEach(e => seen.observe(e));
+
+const stillBtn = $('.still-btn');
+const labelStill = () => stillBtn.textContent = isStill() ? 'شغّل الحركة' : 'وقّف الحركة';
+stillBtn.hidden = false;
+labelStill();
+stillBtn.onclick = () => { root.classList.toggle('still'); labelStill(); };
+
+// Squish a slime and pop a plort out of it.
+const slimes = $$('.slime');
+let plorts = 0;
+slimes.forEach(s => s.onclick = () => {
+  $('#score').textContent = `البلورت اللي جمعته: ${++plorts}`;
+  if (isStill()) return;
+  s.firstElementChild.animate([
+    {transform: 'none'}, {transform: 'scale(1.45,.45)', offset: .16}, {transform: 'translateY(-38%) scale(.8,1.25)', offset: .42},
+    {transform: 'scale(1.25,.72)', offset: .64}, {transform: 'scale(.93,1.09)', offset: .8}, {transform: 'none'}
+  ], {duration: 750, easing: 'ease-out'});
+  s.insertAdjacentHTML('beforeend', `<svg class="gem" viewBox="0 0 34 40" aria-hidden="true" style="animation:none"><path fill="${s.style.getPropertyValue('--c')}" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M17 2 32 17 17 38 2 17z"/><path fill="#fff" opacity=".45" d="M17 2 17 38 2 17z"/></svg>`);
+  const gem = s.lastElementChild, x = Math.random() * 200 - 100;
+  gem.animate([
+    {transform: 'scale(.2)'},
+    {transform: `translate(${x * .6}px,-130px) rotate(${x * 2}deg)`, offset: .45, easing: 'ease-in'},
+    {transform: `translate(${x}px,60px) rotate(${x * 4}deg)`, opacity: 1, offset: .9}, {transform: `translate(${x}px,60px) scale(0)`, opacity: 0}
+  ], {duration: 1100, easing: 'ease-out'}).onfinish = () => gem.remove();
+});
+
+// Eyes follow the pointer.
+let queued = false;
+addEventListener('pointermove', e => {
+  if (queued || isStill()) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    const boxes = slimes.map(s => s.getBoundingClientRect());
+    slimes.forEach((s, i) => {
+      const b = boxes[i], a = Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2);
+      s.style.setProperty('--ex', Math.cos(a) * 9 + 'px');
+      s.style.setProperty('--ey', Math.sin(a) * 7 + 'px');
+    });
+  });
+}, {passive: true});
+
+// Lightbox. Without JS the links simply open the images.
+const box = $('dialog'), shots = $$('.shots a');
+let at = 0;
+const show = i => {
+  at = (i + shots.length) % shots.length;
+  const pic = box.querySelector('img');
+  pic.src = shots[at].href;
+  pic.alt = shots[at].querySelector('img').alt;
+  box.querySelector('p').textContent = shots[at].textContent;
+};
+shots.forEach((a, i) => a.onclick = e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); show(i); box.showModal();
+});
+box.onclick = e => {
+  if (e.target === box) return box.close();
+  const go = e.target.dataset.go;
+  if (go) +go ? show(at + +go) : box.close();
+};
+box.onkeydown = e => {
+  if (e.key === 'ArrowLeft') show(at + 1);
+  if (e.key === 'ArrowRight') show(at - 1);
+};
+box.onclose = () => shots[at].focus();
+</script>
+</body>
+</html>
